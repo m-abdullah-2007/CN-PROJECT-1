@@ -17,12 +17,13 @@ class Settings:
         self.DB_PORT = int(os.environ.get("DB_PORT", "5432"))
         self.DB_NAME = os.environ.get("DB_NAME", "chatdb")
         self.DB_USER = os.environ.get("DB_USER", "chat_app")
-        self.DB_PASSWORD = os.environ.get("DB_PASSWORD", "")self.JWT_SECRET = _require("JWT_SECRET")
+        self.DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
+        self.JWT_SECRET = _require("JWT_SECRET")
         self.ENC_KEY = _require("ENC_KEY")
         self.JWT_TTL_SECONDS = int(os.environ.get("JWT_TTL_SECONDS", "1800"))
         self.COOKIE_SECURE = _bool("COOKIE_SECURE", True)
     # false ONLY for local http development
         self.API_BIND_IP = os.environ.get("API_BIND_IP", "unknown")
         self.ALLOWED_ORIGIN_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_ORIGIN_HOSTS","").split(",") if h.strip()]
-        
+
 settings = Settings()
