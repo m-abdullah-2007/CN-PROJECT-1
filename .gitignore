@@ -1,0 +1,13 @@
+.env
+*.key
+*.pem
+node_modules/
+dist/
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.db
+*.sqlite3
+.DS_Store
+deploy/docker/certs/web.key
