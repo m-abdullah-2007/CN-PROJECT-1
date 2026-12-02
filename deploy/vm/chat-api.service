@@ -1,0 +1,15 @@
+[Unit]
+Description=Chat API (FastAPI)
+After=network-online.target postgresql.service
+Wants=network-online.target
+[Service]
+User=chatapi
+WorkingDirectory=/opt/chat-api
+EnvironmentFile=/etc/chat-api/api.env
+ExecStart=/opt/chat-api/venv/bin/uvicorn app.main:app --host 192.168.XX.20 --
+port 8000 --workers 1 --proxy-headers --forwarded-allow-ips=192.168.XX.10 --ws-
+max-size 65536
+Restart=always
+RestartSec=2
+[Install]
+WantedBy=multi-user.target
