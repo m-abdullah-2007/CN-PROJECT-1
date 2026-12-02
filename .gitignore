@@ -10,4 +10,6 @@ venv/
 *.db
 *.sqlite3
 .DS_Store
+*.jar
 deploy/docker/certs/web.key
+jar
