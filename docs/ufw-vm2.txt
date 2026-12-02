@@ -1,0 +1,17 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    192.168.17.1              
+8000/tcp                   ALLOW IN    192.168.17.10             
+
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    192.168.17.1              
+[ 2] 8000/tcp                   ALLOW IN    192.168.17.10             
+
