@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run on VM3:     bash deploy/docker/gen-cert.sh <rollnoA>-docker 192.168.XX.30
+# Run on VM3: bash deploy/docker/gen-cert.sh bscs25017-docker 192.168.17.30
 # Windows (Git Bash) local test: bash deploy/docker/gen-cert.sh localhost 127.0.0.1
 set -euo pipefail
 export MSYS_NO_PATHCONV=1          # stops Git Bash on Windows mangling "/CN=..."; harmless on Linux
