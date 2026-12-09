@@ -11,5 +11,6 @@ venv/
 *.sqlite3
 .DS_Store
 *.jar
+jar
 deploy/docker/.env
 deploy/docker/certs/
