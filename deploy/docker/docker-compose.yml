@@ -1,0 +1,58 @@
+services:
+  web:
+    build:
+      context: ../..                              # repo root, so the frontend source is available to the build
+      dockerfile: deploy/docker/web/Dockerfile
+    ports:
+      - "443:443"                                 # the ONLY published port
+    volumes:
+      - ./certs:/etc/ssl/lab:ro                   # self-signed cert, mounted as a volume
+    depends_on:
+      api:
+        condition: service_healthy                # Nginx starts after the backend
+    networks: [lab-net]
+
+  api:
+    build: ../../backend                          # runs from the image alone, no source mounted
+    environment:
+      DB_HOST: db                                 # service name, resolved by Docker's embedded DNS
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      ENC_KEY: ${ENC_KEY}
+      API_BIND_IP: "0.0.0.0"
+      ALLOWED_ORIGIN_HOSTS: ${ALLOWED_ORIGIN_HOSTS}
+      COOKIE_SECURE: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [lab-net]                           # NO ports published
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - dbdata:/var/lib/postgresql/data           # data survives a restart
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [lab-net]                           # NO ports published
+
+volumes:
+  dbdata:
+
+networks:
+  lab-net:
+    name: lab-net                                 # fixed name so `docker network inspect lab-net` works
