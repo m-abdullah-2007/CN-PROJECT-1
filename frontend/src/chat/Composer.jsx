@@ -1,36 +1,39 @@
 import { useRef, useState } from 'react';
 
-export default function Composer({ disabled, onSend, onTyping }) {
+export default function Composer({ channelName, disabled, onSend, onTyping }) {
   const [text, setText] = useState('');
-  const last = useRef(0);
+  const lastTypingRef = useRef(0);
 
-  const change = (e) => {
+  const handleChange = (e) => {
     setText(e.target.value);
     const now = Date.now();
-    if (now - last.current > 2000) { // typing indicator at most once every 2 seconds
-      last.current = now;
+    if (now - lastTypingRef.current > 2000) {
+      lastTypingRef.current = now;
       onTyping();
     }
   };
 
-  const submit = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     const body = text.trim();
-    if (!body) return;
+    if (!body || disabled) return;
     onSend(body);
     setText('');
   };
 
   return (
-    <form className="composer" onSubmit={submit}>
+    <form className="composer" onSubmit={handleSubmit}>
       <input
         value={text}
-        onChange={change}
+        onChange={handleChange}
         maxLength={2000}
-        placeholder="Message..."
+        placeholder={channelName ? `Message ${channelName}` : 'Write a message'}
+        aria-label="Message body"
         disabled={disabled}
       />
-      <button disabled={disabled}>Send</button>
+      <button type="submit" className="btn btn-primary" disabled={disabled || !text.trim()}>
+        Send message
+      </button>
     </form>
   );
 }
