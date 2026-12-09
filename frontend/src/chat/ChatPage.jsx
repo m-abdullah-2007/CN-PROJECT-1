@@ -42,7 +42,7 @@ export default function ChatPage() {
       onStatus: async (status) => {
         dispatch({ type: 'STATUS', status });
         if (status === 'online') {
-          loadConversations().catch(() => {});
+          loadConversations().catch(() => { });
         }
         if (status === 'auth') {
           const u = await refresh().catch(() => null);
@@ -55,7 +55,7 @@ export default function ChatPage() {
         switch (ev.type) {
           case 'message.new':
             if (!stateRef.current.conversations[ev.conversation_id]) {
-              loadConversations().catch(() => {});
+              loadConversations().catch(() => { });
             }
             dispatch({ type: 'MESSAGE_NEW', msg: ev.message, me: user.id });
             break;
@@ -63,7 +63,7 @@ export default function ChatPage() {
             dispatch({ type: 'ACK', ...ev });
             break;
           case 'message.deleted':
-            dispatch({ type: 'DELETED', ...ev });
+            dispatch({ ...ev, type: 'DELETED' });
             break;
           case 'receipt':
             dispatch({ type: 'RECEIPT', ...ev });
