@@ -29,9 +29,20 @@ export function AuthProvider({ children }) {
     refresh().catch(() => setLoading(false));
   }, [refresh]);
 
+  useEffect(() => {
+    const onUnauthorized = () => setUser(null);
+    window.addEventListener('auth:unauthorized', onUnauthorized);
+    return () => window.removeEventListener('auth:unauthorized', onUnauthorized);
+  }, []);
+
   const login = async (username, password) => {
     await api('/auth/login', { method: 'POST', body: { username, password } });
     return refresh();
+  };
+
+  const register = async (username, password) => {
+    await api('/auth/register', { method: 'POST', body: { username, password } });
+    return login(username, password);
   };
 
   const logout = async () => {
@@ -43,7 +54,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthCtx.Provider value={{ user, loading, login, logout, refresh }}>
+    <AuthCtx.Provider value={{ user, loading, login, register, logout, refresh }}>
       {children}
     </AuthCtx.Provider>
   );
