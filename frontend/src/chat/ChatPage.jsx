@@ -60,19 +60,19 @@ export default function ChatPage() {
             dispatch({ type: 'MESSAGE_NEW', msg: ev.message, me: user.id });
             break;
           case 'message.ack':
-            dispatch({ type: 'ACK', ...ev });
+            dispatch({ ...ev, type: 'ACK' });
             break;
           case 'message.deleted':
             dispatch({ ...ev, type: 'DELETED' });
             break;
           case 'receipt':
-            dispatch({ type: 'RECEIPT', ...ev });
+            dispatch({ ...ev, type: 'RECEIPT' });
             break;
           case 'presence':
-            dispatch({ type: 'PRESENCE', ...ev });
+            dispatch({ ...ev, type: 'PRESENCE' });
             break;
           case 'typing':
-            dispatch({ type: 'TYPING', ...ev });
+            dispatch({ ...ev, type: 'TYPING' });
             break;
           case 'error':
             setBanner(ev.message);
